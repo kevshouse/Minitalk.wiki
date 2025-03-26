@@ -1,6 +1,6 @@
 **You**
 
-_I am working on the School 42 minitalk project. Please give me sound guidance in creating this prokect in a managable way. I want my project to be modular with a straight forward approach._
+_I am working on the School 42 minitalk project. Please give me sound guidance in creating this project in a managable way. I want my project to be modular with a straight forward approach._
 
 **BLACKBOXAI**
 
