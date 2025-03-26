@@ -38,7 +38,7 @@ The **Makefile** should compile both client and server executables.
 
 Keeping the code modular with separate functions for different tasks will make it manageable.
 
-Minitalk Project Guidance: Modular & Straightforward Approach
+## Minitalk Project Guidance: Modular & Straightforward Approach
 
 ### 1. Project Structure
 * Separate Client & Server Code
