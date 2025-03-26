@@ -23,9 +23,12 @@ _For the server, when a signal is received, it appends a 0 or 1 to the current c
 ## Modular Approach
 **For modular code,** separate the client and server into different files. The server can have a signal handler that accumulates bits, builds characters, and prints when done. The client can have functions to convert the string to bits and send each bit as a signal. Using helper functions for sending bits, setting up signal handlers, etc., will make the code modular.
 
-The **Makefile** should compile both client and server executables. Using libft is allowed, so if the user has a printf implementation, they can use it for printing. The server's PID is obtained via getpid(), and the client takes the server's PID as an argument.
+The **Makefile** should compile both client and server executables. 
+* Using libft is allowed, so if the user has a printf implementation, they can use it for printing.
+* The server's PID is obtained via getpid(), and the client takes the server's PID as an argument.
 
-**Testing is crucial**. The user should create test cases to send various strings, including edge cases like empty strings, special characters, and long messages. Also, testing with multiple clients sending messages one after another to ensure the server handles them sequentially without restarting.
+**Testing is crucial**. 
+* The user should create test cases to send various strings, including edge cases like empty strings, special characters, and long messages. * Also, testing with multiple clients sending messages one after another to ensure the server handles them sequentially without restarting.
 
 **In summary,** the steps are:
 1. set up the server to listen for signals and decode them into characters, 
@@ -38,48 +41,48 @@ Keeping the code modular with separate functions for different tasks will make i
 Minitalk Project Guidance: Modular & Straightforward Approach
 
 ### 1. Project Structure
-Separate Client & Server Code
-Create client.c and server.c as standalone programs.
-Use client.h and server.h for shared definitions (e.g., signal macros, structs).
-Helper Functions
-Modularize signal handling, bit manipulation, and error checking into separate files (e.g., utils.c).
+* Separate Client & Server Code
+* Create client.c and server.c as standalone programs.
+* Use client.h and server.h for shared definitions (e.g., signal macros, structs).
+**Helper Functions**
+* Modularize signal handling, bit manipulation, and error checking into separate files (e.g., utils.c).
 ### 2. Core Logic Breakdown
-Server
-Initialization
-Print PID using getpid().
-Set up signal handlers with sigaction for SIGUSR1 (bit 0) and SIGUSR2 (bit 1).
-Signal Handling
-Use a static variable to accumulate bits (8 bits = 1 character).
-Print the character when all 8 bits are received.
-Reset after receiving a NULL terminator.
-Global Variable Justification
-Use one global variable (e.g., t_server_data) to track received bits and client PID if needed.
-Client
-Argument Validation
-Check for valid PID and non-empty string.
-Bit Sending
-Convert each character to 8 bits (LSB-first or MSB-first; pick one consistently).
-Send SIGUSR1 for 0 and SIGUSR2 for 1 using kill(pid, signal).
-Add small delays (usleep(100)) between signals to prevent signal loss (Linux doesn’t queue signals!).
+* Server
+  * Initialization
+  * Print PID using getpid().
+  * Set up signal handlers with sigaction for SIGUSR1 (bit 0) and SIGUSR2 (bit 1).
+* Signal Handling
+  * Use a static variable to accumulate bits (8 bits = 1 character).
+  * Print the character when all 8 bits are received.
+  * Reset after receiving a NULL terminator.
+* Global Variable Justification
+  * Use one global variable (e.g., t_server_data) to track received bits and client PID if needed.
+* Client
+  * Argument Validation
+  * Check for valid PID and non-empty string.
+  * Bit Sending
+  * Convert each character to 8 bits (LSB-first or MSB-first; pick one consistently).
+  * Send SIGUSR1 for 0 and SIGUSR2 for 1 using kill(pid, signal).
+  * Add small delays (usleep(100)) between signals to prevent signal loss (Linux doesn’t queue signals!).
 ### 3. Error Handling
-Mandatory Checks
-Invalid PID, failed kill() calls, and unexpected signal interruptions.
-Use ft_printf (from libft) for error messages.
-Memory Management
-No dynamic allocation needed for the mandatory part. If used, ensure free() is called.
+* Mandatory Checks
+  * Invalid PID, failed kill() calls, and unexpected signal interruptions.
+  * Use ft_printf (from libft) for error messages.
+* Memory Management
+  * No dynamic allocation needed for the mandatory part. If used, ensure free() is called.
 ### 4. Signal Flow Optimization
-Minimize Delays
-Avoid sleep(); use usleep() with minimal intervals (e.g., 100-200µs) for pacing.
-Acknowledge Signals (Bonus)
-Implement server-to-client ACK signals (e.g., send SIGUSR1 after each byte).
+* Minimize Delays
+* Avoid sleep(); use usleep() with minimal intervals (e.g., 100-200µs) for pacing.
+* Acknowledge Signals (Bonus)
+* Implement server-to-client ACK signals (e.g., send SIGUSR1 after each byte).
 ### 5. Makefile & Libft Integration
-Makefile Rules
-Compile client and server separately.
-Include all, clean, fclean, re rules.
-Example:
+* Makefile Rules
+  * Compile client and server separately.
+  * Include all, clean, fclean, re rules.
+  * Example:
+```
 makefile
-Run
-Copy code
+
 CLIENT = client
 SERVER = server
 LIBFT = libft/libft.a
@@ -91,26 +94,30 @@ $(CLIENT): client.c $(LIBFT)
 
 $(SERVER): server.c $(LIBFT)
   cc $(FLAGS) $< -o $@
-Libft Usage
-Place libft in a subdirectory and link it in your Makefile.
+```
+* Libft Usage
+  * Place libft in a subdirectory and link it in your Makefile.
 ### 6. Testing Strategy
-Basic Tests
-Send empty strings, special characters, and multi-line text.
-Measure speed: 100 characters should take < 1 second.
-Multiple Clients
-Use shell scripts to simulate concurrent clients (e.g., ./client PID1 "A" & ./client PID2 "B").
-Signal Loss Debugging
-Add debug logs (e.g., ft_printf("Received bit %d\n", bit) in the server).
+* Basic Tests
+  * Send empty strings, special characters, and multi-line text.
+  * Measure speed: 100 characters should take < 1 second.
+* Multiple Clients
+  * Use shell scripts to simulate concurrent clients (e.g., ./client PID1 "A" & ./client PID2 "B").
+* Signal Loss Debugging
+  * Add debug logs (e.g., ft_printf("Received bit %d\n", bit) in the server).
 ### 7. Bonus Tips
-Unicode Support
-Extend bit processing to handle UTF-8 (multi-byte characters).
-ACK Signals
-Have the client wait for a server ACK before sending the next bit.
+* Unicode Support
+  * Extend bit processing to handle UTF-8 (multi-byte characters).
+  * ACK Signals
+    * Have the client wait for a server ACK before sending the next bit.
 ### 8. Recommended Workflow
-Implement the server’s PID printing and signal setup.
-Build the client’s bit-sending logic.
-Add string reconstruction on the server.
-Test with simple messages, then edge cases.
-Optimize speed and handle signal loss issues.
-Refactor into modular files and finalize error handling.
-By following this structure, you’ll ensure a clean, maintainable codebase that meets all mandatory requirements and is primed for bonus features.
+* Implement the server’s PID printing and signal setup.
+* Build the client’s bit-sending logic.
+* Add string reconstruction on the server.
+* Test with simple messages, then edge cases.
+* Optimize speed and handle signal loss issues.
+* Refactor into modular files and finalize error handling.
+
+***
+
+**_By following this structure, you’ll ensure a clean, maintainable codebase that meets all mandatory requirements and is primed for bonus features._**
