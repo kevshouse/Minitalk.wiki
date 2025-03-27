@@ -1,13 +1,19 @@
 For the Minitalk project, you’ll need to use these signal-related functions to implement the communication protocol. Here’s how they fit into your code and what functions you’ll need to write:
 
-Key Functions & Their Roles
-Function	Purpose	Where to Use
-signal	(Deprecated) Legacy way to set signal handlers.	Avoid; use sigaction instead for better control.
-sigemptyset	Initialize a signal set to exclude all signals.	Server/client setup to block unwanted signals during critical sections.
-sigaddset	Add a specific signal (e.g., SIGUSR1) to a signal set.	Used with sigaction to block signals while handling others.
-sigaction	Modern way to define signal handlers with advanced control.	Server/client to handle SIGUSR1/SIGUSR2 and send/receive bits.
-kill	Send a signal to a process (e.g., client → server).	Client uses this to send SIGUSR1/SIGUSR2 bits to the server’s PID.
-getpid	Retrieve the current process’s PID.	Server prints its PID so the client knows where to send signals.
+### **Key Functions & Their Roles**
+
+| Function        | Purpose                                                                 | Where to Use                                                                 |
+|-----------------|-------------------------------------------------------------------------|------------------------------------------------------------------------------|
+| `sigaction`     | Define custom signal handlers with advanced control (replaces `signal`). | Server/client to handle incoming `SIGUSR1`/`SIGUSR2` signals.               |
+| `sigemptyset`   | Initialize an empty signal set (exclude all signals).                   | Server/client setup to clear blocked signals before adding specific ones.    |
+| `sigaddset`     | Add a signal (e.g., `SIGUSR1`) to a signal set.                        | Used with `sigaction` to block signals during handler execution.             |
+| `kill`          | Send a signal to a process (e.g., client → server).                     | Client uses this to transmit bits (`SIGUSR1`/`SIGUSR2`) to the server PID.  |
+| `getpid`        | Retrieve the current process’s PID.                                    | Server prints its PID for the client to use.                                 |
+| `pause`/`sigsuspend` | Block execution until a signal is received (waits for ACKs).          | Client-side to synchronize bit transmission with server ACKs.               |
+
+
+
+
 Functions You Need to Write
 1. Server-Side Functions
 setup_signal_handlers
