@@ -112,14 +112,19 @@ Synchronizes transmission with ACKs.
 Eliminates arbitrary delays.
 
 Maximizes throughput without signal loss.
-´´´
-|Metric | Buffering + ACK Sync usleep()|
-|Reliability |❌ | ✅|
-|Speed |❌ (Slow) |✅ (Optimal)|
-|Signal Safety |❌| ✅|
-|Scalability |❌| ✅|
+```md
+|-------------------------------------------------|
+|Metric       | usleep() | Buffering + ACK Sync   |
+|-------------|----------|------------------------|
+|Reliability  |❌        | ✅                     |
+|-------------------------------------------------|
+|Speed        |❌ (Slow) | ✅ (Optimal)           |
+|-------------|----------|------------------------|
+|Signal Safety|❌        | ✅                     |
+|-------------|----------|------------------------|
+|Scalability  |❌        | ✅                     |
+|-------------|-----------------------------------|
 ```
-
 ### Key Takeaways:
 - **Buffering + ACK Sync** outperforms `usleep()` in all metrics.  
 - `usleep()` is slower and less reliable for synchronization due to its reliance on arbitrary delays.  
