@@ -1,33 +1,26 @@
-Let’s break down the trade-offs between using usleep() and buffering in the Minitalk client’s signal-based communication:
+## Let’s break down the trade-offs between using usleep() and buffering in the Minitalk client’s signal-based communication:
 
-Why usleep() Is Used in Some Implementations
-Signal Congestion Mitigation
-
+## Why usleep() Is Used in Some Implementations
+### Signal Congestion Mitigation
 If the client sends signals too quickly, the server’s signal handler might not keep up, leading to missed signals or undefined behavior.
-
 usleep() adds a small delay (e.g., 100 microseconds) between signals to give the server time to process each bit and send an ACK.
 
-Workaround for Missing ACKs
-
+**Workaround for Missing ACKs**
 If ACK tracking is not properly implemented, usleep() acts as a crude synchronization mechanism.
 
-Simplicity
-
+### Simplicity
 Easy to implement but inefficient and unreliable (delays are arbitrary and system-dependent).
+### Why Buffering Could Improve Communication
+A better approach would involve buffering bits and synchronizing transmission with ACKs. 
+**Here’s how it could work:**
+* Client-Side Buffer Workflow
+* Buffer Bits
+* Store bits in a queue or array instead of sending them immediately.
 
-Why Buffering Could Improve Communication
-A better approach would involve buffering bits and synchronizing transmission with ACKs. Here’s how it could work:
-
-Client-Side Buffer Workflow
-Buffer Bits
-Store bits in a queue or array instead of sending them immediately.
-
-ACK-Driven Transmission
-Send the next bit only after receiving an ACK from the server.
-
-No Arbitrary Delays
-Replace usleep() with proper signal-based synchronization (sigsuspend or pause).
-
+ACK-Driven Transmission, allowing buffer to buffer communication
+* Send the next bit only after receiving an ACK from the server.
+* No Arbitrary Delays
+* Replaces usleep() with proper signal-based synchronization (sigsuspend or pause).
 Example Implementation
 ```c
 
@@ -119,21 +112,13 @@ Synchronizes transmission with ACKs.
 Eliminates arbitrary delays.
 
 Maximizes throughput without signal loss.
-
-
-Here's your performance comparison table formatted in Markdown:
-
-```markdown
-
-undefined
-Metric | Buffering + ACK Sync usleep()
-Reliability |❌ | ✅
-Speed |❌ (Slow) |✅ (Optimal)
-Signal Safety |❌| ✅
-Scalability |❌| ✅
+´´´
+|Metric | Buffering + ACK Sync usleep()|
+|Reliability |❌ | ✅|
+|Speed |❌ (Slow) |✅ (Optimal)|
+|Signal Safety |❌| ✅|
+|Scalability |❌| ✅|
 ```
-
-
 
 ### Key Takeaways:
 - **Buffering + ACK Sync** outperforms `usleep()` in all metrics.  
