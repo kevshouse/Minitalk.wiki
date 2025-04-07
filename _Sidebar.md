@@ -1,2 +1,2 @@
 # Toward a Minitalk solution
-[Sleeping or defunct clients][(https://github.com/kevshouse/so_long/wiki/Loading-and-Validating-Maps-in-a-modular-fashion)](https://github.com/kevshouse/Minitalk/wiki/Inactive-Clients)
+[Sleeping or Defunct Clients](https://github.com/kevshouse/Minitalk/wiki/Inactive-Clients)
