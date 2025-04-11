@@ -1,5 +1,7 @@
 Project Refactoring
 
+[Also See ..]([Refactor Guide](https://github.com/kevshouse/Minitalk/wiki/Minitalk-Code-Refactoring-&-Testing-Guide))
+
 I am keen to refactor my code base (see attached), Acting as an experienced C developer. please give a stepwise procedure for achieving this goal.
 
 DeepSeek-R1
