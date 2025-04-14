@@ -1,8 +1,7 @@
 Here's a comprehensive structure with function prototypes and documentation tailored to the minitalk project requirements. This follows the "mandatory + bonus" split and aligns with UNIX signal communication best practices:
 
 ```Directory Structure
-Run
-Copy code
+
 minitalk/
 ├── include/
 │   └── minitalk.h       # Consolidated header (mandatory + bonus)
@@ -25,8 +24,7 @@ minitalk/
 Core Function Prototypes & Documentation
 1. Client-Side Functions (src/client/)
 ```c
-Run
-Copy code
+
 /**
  * @brief Initialize client state and validate input
  * @param argv Command-line arguments [server_pid, message]
@@ -62,8 +60,7 @@ void ack_handler(int sig, siginfo_t *info, void *context);
 void transmit_message(t_client_state *state);
 2. Server-Side Functions (src/server/)
 ```c
-Run
-Copy code
+
 /**
  * @brief Main signal handler for incoming messages
  * @param sig Received signal (SIGUSR1/SIGUSR2)
@@ -99,8 +96,7 @@ int validate_utf8(t_client *c);
 ```
 3. Shared Utilities (src/shared/)
 ```c
-Run
-Copy code
+
 /**
  * @brief Safe wrapper for kill() system call
  * @param pid Target process ID
@@ -136,8 +132,7 @@ void send_ack(pid_t pid, int sig_type);
 ```
 Data Structures (minitalk.h)
 ```c
-Run
-Copy code
+
 // Client transmission state
 typedef struct s_client_state {
     pid_t server_pid;
@@ -172,8 +167,7 @@ Message format: [LSB-first char bits][NULL terminator]
 Acknowledgment Protocol (Bonus)
 
 ```c
-Run
-Copy code
+
 // Server -> Client signals
 #define ACK_SUCCESS SIGUSR1
 #define ACK_FAILURE SIGUSR2
