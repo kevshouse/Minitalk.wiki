@@ -179,8 +179,7 @@ Unicode Handling
 Validate UTF-8 continuation bytes in validate_utf8()
 Use bitmask checks for multi-byte sequences:
 ```c
-Run
-Copy code
+
 // In validate_utf8():
 if ((c->buffer[0] & 0xE0) == 0xC0) { // 2-byte sequence
     if(c->bit_count != 8*2) return 0; 
