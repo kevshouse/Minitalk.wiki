@@ -6,9 +6,13 @@ graph TD
     D --> E[Client: send_bit]
     E --> F[Client: send_signal]
     F --> G[Client: wait_for_ack]
-    G --> H[Server: sig_handler]
-    H --> I[Server: write to stdout]
-    I --> H
+    G -->|Wait for ACK| H[Server: sig_handler]
+    H -->|Receive Bit| I[Server: Process Bit]
+    I -->|Send ACK| J[Server: kill `MY_SIG_BIT0`]
+    J -->|ACK Sent| K[Client: ack_handler]
+    K -->|Set g_ack_received = 1| G
+    G -->|ACK Received| L[Client: Proceed to Next Bit]
+    L --> D
 
     %% States of static variables
     subgraph Client_States
@@ -52,11 +56,4 @@ graph TD
     H --> H1
     H --> H2
     H --> H3
-
-    %% State transitions
-    H -->|Signal Received| H1[client_pid: info->si_pid]
-    H -->|Bit Received| H2[bit_count: bit_count + 1]
-    H -->|Character Constructed| H3[c: updated character]
-    H -->|Write to stdout| H1
-
 ```
