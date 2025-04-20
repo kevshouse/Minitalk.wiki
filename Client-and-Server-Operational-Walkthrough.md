@@ -1,7 +1,7 @@
 ## a detailed explanation of the functions in both the server's and the client's files.
 
 ### Server's main.c Functions
-1. main()
+#### 1. main()
 Purpose: This is the entry point of the server application.
 Functionality:
 It initializes a sigaction structure to set up signal handlers for SIGUSR1 and SIGUSR2.
@@ -37,7 +37,7 @@ int	main(void)
 	return (0);
 }
 ```
-Server's sig_handler.c Functions
+#### Server's sig_handler.c Functions
 1. sig_handler(int sig, siginfo_t *info, void *context)
 Purpose: This function is called whenever the server receives a signal (SIGUSR1 or SIGUSR2).
 Functionality:
@@ -75,7 +75,7 @@ void	sig_handler(int sig, siginfo_t *info, void *context)
 	kill(client_pid, MY_SIG_BIT0);
 }
 ```
-Client's main.c Functions
+#### Client's main.c Functions
 1. main(int argc, char *argv[])
 Purpose: This is the entry point of the client application.
 Functionality:
@@ -115,7 +115,7 @@ int	main(int argc, char *argv[])
 	return (0);
 }
 ```
-Client's bit_tx.c Functions
+#### Client's bit_tx.c Functions
 1. tx_bit(int server_pid, int bit)
 Purpose: Sends a single bit to the server using signals.
 Functionality:
@@ -132,7 +132,7 @@ void	tx_bit(int server_pid, int bit)
 	wait_for_ack();
 }
 ```
-2. ack_handler(int sig)
+#### 2. ack_handler(int sig)
 Purpose: Signal handler for acknowledgment signals.
 Functionality:
 This function is called when the client receives an acknowledgment signal (SIGUSR1).
@@ -146,7 +146,7 @@ void	ack_handler(int sig)
 	g_ack_received = 1;
 }
 ```
-3. send_signal(int server_pid, int bit)
+#### 3. send_signal(int server_pid, int bit)
 Purpose: Sends a signal to the server based on the bit value.
 Functionality:
 If the bit is 1, it sends SIGUSR2 to the server using the kill() function.
@@ -175,7 +175,7 @@ void	send_signal(int server_pid, int bit)
 	}
 }
 ```
-4. wait_for_ack(void)
+#### 4. wait_for_ack(void)
 Purpose: Waits for an acknowledgment signal from the server.
 Functionality:
 It enters a loop that continuously checks the value of g_ack_received.
